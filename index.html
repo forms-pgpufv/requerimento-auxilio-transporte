@@ -1,24 +1,26 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
-<head>
-<meta charset="UTF-8">
+<!-- saved from url=(0063)https://forms-pgpufv.github.io/requerimento-auxilio-transporte/ -->
+<html lang="pt-BR"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Requerimento de Auxílio-Transporte Judicial - UFV</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com/">
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Narrow:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
-  --accent:#9f1d20; --accent-d:#7f1518; --accent-soft:#fbeeee;
-  --bg:#f4f5f7; --surface:#ffffff; --surface-2:#f8f9fb;
-  --text:#14171f; --muted:#5d6676; --faint:#8b93a1;
-  --line:#e3e6ec; --line-strong:#c9ced8;
+  --ufv-vermelho:#901812; --ufv-amarelo:#d1a705; --ufv-preto:#333333;
+  --font-brand:'Liberation Sans Narrow','Arial Narrow','Archivo Narrow','Roboto Condensed',sans-serif;
+  --accent:#901812; --accent-d:#741310; --accent-soft:#f5ebe9;
+  --bg:#f6f5f3; --surface:#ffffff; --surface-2:#faf9f7;
+  --text:#333333; --muted:#5f5b57; --faint:#8a847f;
+  --line:#dcd8d3; --line-strong:#c8c2bc;
   --ok:#15803d; --ok-soft:#e8f6ed; --bad:#c62828; --bad-soft:#fdeded;
   --shadow:0 1px 2px rgba(16,24,40,.06),0 4px 16px rgba(16,24,40,.05);
   --r:14px;
 }
 @media (prefers-color-scheme:dark){
-  :root{--accent:#e0575b;--accent-d:#c9444a;--accent-soft:#3a1d1f;--bg:#0f1115;--surface:#171a21;--surface-2:#1d212a;
-    --text:#eceef3;--muted:#a3acbb;--faint:#778092;--line:#272c37;--line-strong:#3a4150;
+  :root{--accent:#e2726a;--accent-d:#d35f57;--accent-soft:#3b2421;--bg:#1a1615;--surface:#25201e;--surface-2:#2c2624;
+    --text:#eee9e5;--muted:#b2a8a2;--faint:#8a807a;--line:#3e3532;--line-strong:#524744;
     --ok:#4ade80;--ok-soft:#14301f;--bad:#f87171;--bad-soft:#3a1c1c;--shadow:0 1px 2px rgba(0,0,0,.4)}
 }
 *{box-sizing:border-box;margin:0;padding:0}
@@ -27,35 +29,42 @@ body{font-family:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;ba
 button{font:inherit;color:inherit}
 
 /* App bar */
-.appbar{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--surface) 88%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
-.appbar-in{max-width:920px;margin:0 auto;padding:10px 20px;display:flex;align-items:center;gap:16px}
-.brand{display:flex;align-items:center;gap:11px;min-width:0}
+.appbar{position:sticky;top:0;z-index:30;background:var(--ufv-vermelho);color:#fff;border-bottom:5px solid var(--ufv-amarelo)}
+.appbar-in{max-width:920px;margin:0 auto;padding:12px max(20px,env(safe-area-inset-right,0px)) 11px max(20px,env(safe-area-inset-left,0px));display:flex;align-items:center;gap:16px}
+.brand{display:flex;flex-direction:column;gap:2px;min-width:0}
+.brand .inst{font:700 16px/1.25 var(--font-brand);letter-spacing:.04em;text-transform:uppercase}
+.brand .unit{font:500 13.5px/1.25 var(--font-brand);letter-spacing:.03em;opacity:.92;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.appbar .btn.ghost{color:#fff;opacity:.9}
+.appbar .btn.ghost:hover{background:rgba(255,255,255,.14);color:#fff}
+.appbar .btn.primary{background:#fff;border-color:#fff;color:var(--ufv-vermelho);border-bottom:3px solid var(--ufv-amarelo);box-shadow:none}
+.appbar .btn.primary:hover{background:#fff;filter:brightness(.94)}
+.appbar :focus-visible{outline-color:#fff}
 .mark{width:34px;height:34px;border-radius:9px;background:var(--accent);color:#fff;display:grid;place-items:center;font-weight:700;font-size:13px;letter-spacing:.02em;flex:none}
 .brand b{display:block;font-size:13.5px;line-height:1.2}
 .brand small{display:block;font-size:11.5px;color:var(--muted);line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .bar-actions{display:flex;gap:8px;align-items:center;margin-left:auto}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid var(--line-strong);background:var(--surface);border-radius:10px;padding:9px 14px;font-weight:600;font-size:13px;cursor:pointer;transition:background .15s,border-color .15s,transform .05s;white-space:nowrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid var(--line-strong);background:var(--surface);border-radius:4px;padding:9px 14px;font-weight:600;font-size:13px;cursor:pointer;transition:background .15s,border-color .15s,transform .05s;white-space:nowrap}
 .btn:hover{background:var(--surface-2)}
 .btn:active{transform:translateY(1px)}
-.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff;box-shadow:0 2px 8px color-mix(in srgb,var(--accent) 35%,transparent)}
-.btn.primary:hover{background:var(--accent-d)}
+.btn.primary{background:var(--ufv-vermelho);border-color:var(--ufv-vermelho);color:#fff;border-bottom:3px solid var(--ufv-amarelo)}
+.btn.primary:hover{filter:brightness(.9)}
 .btn.primary:disabled{opacity:.65;cursor:wait}
-.btn.sm{padding:6px 10px;font-size:12px;border-radius:8px}
+.btn.sm{padding:6px 10px;font-size:12px;border-radius:4px}
 .btn.ghost{border-color:transparent;background:transparent;color:var(--muted)}
 .btn.ghost:hover{background:var(--surface-2);color:var(--text)}
 :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 
 /* Layout */
-.layout{max-width:920px;margin:0 auto;padding:22px 20px 60px;display:grid;grid-template-columns:minmax(0,1fr);gap:24px;align-items:start}
+.layout{max-width:920px;margin:0 auto;padding:22px 20px 32px;display:grid;grid-template-columns:minmax(0,1fr);gap:24px;align-items:start}
 .form-col{min-width:0;display:flex;flex-direction:column;gap:16px}
 .hero{padding:6px 2px 4px}
 .hero .inst{font-size:11.5px;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);font-weight:600;line-height:1.6}
-.hero h1{font-size:26px;line-height:1.2;margin-top:8px;letter-spacing:-.01em}
+.hero h1{font:700 30px/1.15 var(--font-brand);color:var(--accent);margin-top:4px;letter-spacing:0}
 .hero p{color:var(--muted);margin-top:6px;max-width:62ch}
-.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);overflow:hidden}
+.card{background:var(--surface);border:1px solid var(--line);border-top:3px solid var(--accent);border-radius:4px;box-shadow:var(--shadow);overflow:hidden}
 .card-h{display:flex;align-items:center;gap:12px;padding:16px 20px;border-bottom:1px solid var(--line)}
-.card-h .n{width:28px;height:28px;border-radius:50%;background:var(--accent);color:#fff;display:grid;place-items:center;font-weight:700;font-size:13px;flex:none}
-.card-h h2{font-size:15.5px;font-weight:700;flex:1}
+.card-h .n{width:28px;height:28px;border-radius:50%;background:var(--ufv-vermelho);color:#fff;box-shadow:0 0 0 2px var(--surface),0 0 0 4px var(--ufv-amarelo);display:grid;place-items:center;font-weight:700;font-size:13px;flex:none}
+.card-h h2{font:700 18px/1.2 var(--font-brand);letter-spacing:.01em;flex:1;margin-left:4px}
 .body{padding:20px}
 .grid{display:grid;grid-template-columns:repeat(12,1fr);gap:14px}
 .grid+.grid{margin-top:14px}
@@ -105,9 +114,9 @@ input:focus,select:focus{outline:none;border-color:var(--accent);box-shadow:0 0 
 .ib:disabled{opacity:.35;cursor:not-allowed}
 .add-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
 .add-row .btn{flex:1;min-width:200px;border-style:dashed;color:var(--accent)}
-.totals{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px 24px;margin-top:16px;padding:16px 18px;border-radius:12px;background:var(--accent-soft);border:1px solid color-mix(in srgb,var(--accent) 22%,transparent)}
+.totals{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px 24px;margin-top:16px;padding:16px 18px;border-radius:4px;border-left:4px solid var(--ufv-amarelo)!important;background:var(--accent-soft);border:1px solid color-mix(in srgb,var(--accent) 22%,transparent)}
 .totals .lbl{font-weight:600;font-size:12.5px;letter-spacing:.04em}
-.totals b{font-size:24px;color:var(--accent);letter-spacing:-.01em}
+.totals b{font:700 26px/1.1 var(--font-brand);color:var(--accent)}
 
 /* Declarações */
 .decl{display:flex;gap:13px;padding:14px 16px;border:1.5px solid var(--line);border-radius:12px;cursor:pointer;transition:all .15s;line-height:1.55;font-size:13.5px}
@@ -149,10 +158,13 @@ input:focus,select:focus{outline:none;border-color:var(--accent);box-shadow:0 0 
 
 @media (max-width:720px){
   .bar-actions{margin-left:auto}
-  .appbar-in{padding:9px 12px}
+  .appbar-in{padding:10px 12px 9px}
+  .brand .inst{font-size:14px}
+  .brand .unit{font-size:12.5px}
   .layout{padding:14px 12px 40px}
-  .brand small{display:none}
-  .hero h1{font-size:21px}
+  .hero h1{font-size:24px}
+  .form-actions{flex-direction:column-reverse}
+  .form-actions .btn{width:100%}
   .body{padding:16px}
   .c8,.c6,.c5,.c4,.c3{grid-column:span 12}
   .c-half{grid-column:span 6!important}
@@ -163,30 +175,28 @@ input:focus,select:focus{outline:none;border-color:var(--accent);box-shadow:0 0 
 .modal.on{display:flex;animation:fade .15s}
 .modal-box{background:var(--surface);border-radius:18px;max-width:440px;width:100%;padding:28px 26px 22px;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.35);animation:pop .2s}
 .modal-ico{width:60px;height:60px;border-radius:50%;background:var(--ok-soft);color:var(--ok);display:grid;place-items:center;margin:0 auto 14px}
-.modal-box h3{font-size:19px;margin-bottom:8px}
+.modal-box h3{font:700 22px/1.2 var(--font-brand);color:var(--accent);margin-bottom:8px}
 .modal-box p{color:var(--muted);font-size:13.5px;line-height:1.55}
 .modal-file{margin:14px 0 0;padding:10px 12px;border-radius:10px;background:var(--surface-2);border:1px solid var(--line);font-size:12px;word-break:break-all;color:var(--text)}
 .modal-box .btn{margin-top:20px;min-width:140px}
 @keyframes fade{from{opacity:0}}
 @keyframes pop{from{transform:scale(.94);opacity:0}}
-@media print{.appbar,.toast{display:none}}
+.form-actions{display:flex;justify-content:flex-end;gap:12px;flex-wrap:wrap;padding:6px 0 4px}
+.form-actions .btn{min-height:46px;padding:11px 22px;font-size:14px}
+.form-actions .btn.primary{min-width:200px}
+.foot{max-width:920px;margin:0 auto;padding:0 20px 36px}
+.foot span{display:block;border-top:1px solid var(--line);padding-top:14px;font-size:13px;color:var(--muted)}
+@media print{.appbar,.toast,.foot{display:none}}
 </style>
 </head>
 <body>
 
-<header class="appbar">
+<header class="appbar" role="banner">
   <div class="appbar-in">
     <div class="brand">
 
-      <div><b>    <div class="inst">Ministério da Educação<br>Universidade Federal de Viçosa<br>Pró-Reitoria de Gestão de Pessoas</div>
-</b><small>Serviço de Gestão e Controle de Processos Judiciais</small></div>
-    </div>
-    <div class="bar-actions">
-      <button class="btn ghost sm" id="btnClear" type="button">Limpar</button>
-      <button class="btn primary" id="btnPdf" type="button">
-        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-        <span>Baixar <span class="t-long">PDF</span></span>
-      </button>
+      <span class="inst">Universidade Federal de Viçosa</span>
+      <span class="unit">Pró-Reitoria de Gestão de Pessoas · Processos Judiciais</span>
     </div>
   </div>
 </header>
@@ -248,14 +258,48 @@ input:focus,select:focus{outline:none;border-color:var(--accent);box-shadow:0 0 
     <div class="card-h"><span class="n">4</span><h2>Itinerário e Custos</h2></div>
     <div class="na-note">Não se aplica a pedidos de cancelamento.</div>
     <div class="body">
-      <div class="trechos" id="trechos"></div>
+      <div class="trechos" id="trechos"><div class="trecho">
+  <div class="trecho-h"><b><i>1</i><span class="tt">Trecho 1</span></b>
+    <div class="tools">
+      <button type="button" class="ib" data-act="up" title="Mover para cima" aria-label="Mover para cima" disabled=""><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"></polyline></svg></button>
+      <button type="button" class="ib" data-act="down" title="Mover para baixo" aria-label="Mover para baixo"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg></button>
+      <button type="button" class="ib" data-act="dup" title="Duplicar trecho" aria-label="Duplicar trecho"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></button>
+      <button type="button" class="ib del" data-act="del" title="Remover trecho" aria-label="Remover trecho"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6"></path></svg></button>
+    </div></div>
+  <div class="grid">
+    <div class="field c3"><label>Trajeto</label><select data-k="trajeto" data-v="select"><option value="">Selecione</option><option>Ida</option><option>Retorno</option></select><div class="err"></div></div>
+    <div class="field c5"><label>Empresa</label><input type="text" data-k="empresa" data-v="text" placeholder="Ex: Viação X"><div class="err"></div></div>
+    <div class="field c4"><label>Transporte</label><select data-k="transporte" data-v="select"><option value="">Tipo</option><option>Ônibus</option><option>Van</option><option>Outro</option></select><div class="err"></div></div>
+  </div>
+  <div class="grid">
+    <div class="field c4"><label>Origem</label><input type="text" data-k="origem" data-v="text" placeholder="Saída"><div class="err"></div></div>
+    <div class="field c4"><label>Destino</label><input type="text" data-k="destino" data-v="text" placeholder="Chegada"><div class="err"></div></div>
+    <div class="field c4"><label>Tarifa</label><div class="money-wrap"><span>R$</span><input type="text" class="money" data-k="tarifa" data-v="money" data-m="money" inputmode="numeric" placeholder="0,00"></div><div class="err"></div></div>
+  </div></div><div class="trecho">
+  <div class="trecho-h"><b><i>2</i><span class="tt">Trecho 2</span></b>
+    <div class="tools">
+      <button type="button" class="ib" data-act="up" title="Mover para cima" aria-label="Mover para cima"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"></polyline></svg></button>
+      <button type="button" class="ib" data-act="down" title="Mover para baixo" aria-label="Mover para baixo" disabled=""><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg></button>
+      <button type="button" class="ib" data-act="dup" title="Duplicar trecho" aria-label="Duplicar trecho"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></button>
+      <button type="button" class="ib del" data-act="del" title="Remover trecho" aria-label="Remover trecho"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6"></path></svg></button>
+    </div></div>
+  <div class="grid">
+    <div class="field c3"><label>Trajeto</label><select data-k="trajeto" data-v="select"><option value="">Selecione</option><option>Ida</option><option>Retorno</option></select><div class="err"></div></div>
+    <div class="field c5"><label>Empresa</label><input type="text" data-k="empresa" data-v="text" placeholder="Ex: Viação X"><div class="err"></div></div>
+    <div class="field c4"><label>Transporte</label><select data-k="transporte" data-v="select"><option value="">Tipo</option><option>Ônibus</option><option>Van</option><option>Outro</option></select><div class="err"></div></div>
+  </div>
+  <div class="grid">
+    <div class="field c4"><label>Origem</label><input type="text" data-k="origem" data-v="text" placeholder="Saída"><div class="err"></div></div>
+    <div class="field c4"><label>Destino</label><input type="text" data-k="destino" data-v="text" placeholder="Chegada"><div class="err"></div></div>
+    <div class="field c4"><label>Tarifa</label><div class="money-wrap"><span>R$</span><input type="text" class="money" data-k="tarifa" data-v="money" data-m="money" inputmode="numeric" placeholder="0,00"></div><div class="err"></div></div>
+  </div></div></div>
       <div class="add-row">
         <button type="button" class="btn" id="btnAdd">＋ Adicionar novo trecho</button>
         <button type="button" class="btn" id="btnRet">⇄ Adicionar retorno (inverte o último trecho)</button>
       </div>
       <div class="totals">
         <div class="lbl">CUSTO TOTAL DIÁRIO</div>
-        <b id="total">R$ 0,00</b>
+        <b id="total">R$&nbsp;1.309,28</b>
       </div>
     </div>
   </section>
@@ -263,41 +307,49 @@ input:focus,select:focus{outline:none;border-color:var(--accent);box-shadow:0 0 
   <section class="card" id="s5">
     <div class="card-h"><span class="n">5</span><h2>Declarações e Termo de Adesão</h2></div>
     <div class="body">
-      <div id="declList"></div>
+      <div id="declList"><label class="decl"><input type="checkbox" data-decl="0"><span>Declaro que utilizo veículo próprio para deslocamento, exclusivamente, de minha residência para o local de trabalho e vice-versa, estando amparado por decisão judicial, indicando como parâmetro os valores do transporte coletivo, nas quantidades diária e semanal indicadas.</span></label><label class="decl"><input type="checkbox" data-decl="1"><span>Estou ciente de que a falsa declaração e uso indevido do benefício caracterizam ato de improbidade administrativa, na forma da Lei nº 8112/1990 (art. 132, inciso IV), bem como pena prevista no art. 299 do Código Penal Brasileiro.</span></label><label class="decl"><input type="checkbox" data-decl="2"><span>Estou ciente de que o auxílio-transporte será revisado quando houver reajustes salariais e será cancelado caso o valor do desconto de 6% sobre o meu Vencimento Básico for igual ou superior aos valores das despesas de transporte.</span></label><label class="decl"><input type="checkbox" data-decl="3"><span>Comprometo-me a firmar nova declaração, sempre que houver alteração das circunstâncias que fundamentam a concessão deste benefício.</span></label></div>
       <div class="all-decl"><small>Leia atentamente cada declaração antes de aceitar.</small>
         <button type="button" class="btn sm" id="btnAll">Aceitar todas</button></div>
     </div>
   </section>
 
-  <section class="card" id="s6" hidden>
+  <section class="card" id="s6">
     <div class="card-h"><span class="n">6</span><h2>Documentos Anexos</h2></div>
     <div class="body">
       <p class="lead">Anexe os comprovantes em PDF (ou foto em JPG/PNG). Ao baixar, eles serão unidos ao requerimento em um único arquivo PDF.</p>
       <div class="grid">
         <div class="field slot c6" id="slot-addr"><label>Comprovante de endereço</label>
           <div class="dz" id="dz-addr" data-k="addr" tabindex="0" role="button" aria-label="Anexar Comprovante de endereço">
-            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
             <b>Clique ou arraste os arquivos aqui</b><small>PDF, JPG ou PNG · até 30 MB cada</small></div>
-          <input type="file" id="in-addr" accept="application/pdf,image/*" multiple hidden>
+          <input type="file" id="in-addr" accept="application/pdf,image/*" multiple="" hidden="">
           <ul class="files" id="list-addr"></ul><div class="err">Anexe ao menos um arquivo.</div></div>
         <div class="field slot c6" id="slot-fare"><label>Comprovante dos valores das passagens</label>
           <div class="dz" id="dz-fare" data-k="fare" tabindex="0" role="button" aria-label="Anexar Comprovante dos valores das passagens">
-            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
             <b>Clique ou arraste os arquivos aqui</b><small>PDF, JPG ou PNG · até 30 MB cada</small></div>
-          <input type="file" id="in-fare" accept="application/pdf,image/*" multiple hidden>
+          <input type="file" id="in-fare" accept="application/pdf,image/*" multiple="" hidden="">
           <ul class="files" id="list-fare"></ul><div class="err">Anexe ao menos um arquivo.</div></div>
       </div>
       <div class="hint" style="margin-top:12px;color:var(--faint);font-size:11.5px">Os anexos não ficam salvos no rascunho: se recarregar a página, será preciso anexá-los novamente. PDFs protegidos por senha não são aceitos.</div>
     </div>
   </section>
+  <div class="form-actions">
+    <button class="btn" id="btnClear" type="button">Limpar</button>
+    <button class="btn primary" id="btnPdf" type="button">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+      <span>Baixar PDF</span>
+    </button>
+  </div>
 </main>
 </div>
+<footer class="foot"><span>Desenvolvido por Flávio Magno, com apoio de IA.</span></footer>
 
 
 <div class="toast" id="toast" role="status"></div>
 <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle">
   <div class="modal-box">
-    <div class="modal-ico"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div>
+    <div class="modal-ico"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></div>
     <h3 id="mTitle">Arquivo gerado com sucesso!</h3>
     <p id="mText"></p>
     <div class="modal-file" id="mFile"></div>
@@ -858,5 +910,6 @@ $('#btnPdf').onclick=async()=>{
 window.__app={getData,setData,buildPdf,refresh,ATT};
 })();
 </script>
-</body>
-</html>
+
+
+</body></html>
